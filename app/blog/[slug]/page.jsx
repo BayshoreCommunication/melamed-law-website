@@ -10,6 +10,10 @@ import StaticPropertyDamageBlog, {
   STATIC_BLOG_SLUG,
   staticBlogMetadata,
 } from "@/components/static-blogs/blogs/who-is-responsible-for-property-damage-in-florida-commercial-building";
+import CondoBlog, {
+  CONDO_BLOG_SLUG,
+  condoBlogMetadata,
+} from "@/components/static-blogs/blogs/can-a-florida-condo-association-file-insurance-claim-for-unit-owners";
 
 const css = `
  h1, h2, p, br, nav {
@@ -61,6 +65,10 @@ export async function generateMetadata({ params }) {
     return staticBlogMetadata;
   }
 
+  if (params?.slug === CONDO_BLOG_SLUG) {
+    return condoBlogMetadata;
+  }
+
   const blogPostData = await GetAllPostData();
 
   const blogDetails = blogPostData?.data?.find(
@@ -95,6 +103,10 @@ export async function generateMetadata({ params }) {
 const page = async ({ params }) => {
   if (params?.slug === STATIC_BLOG_SLUG) {
     return <StaticPropertyDamageBlog />;
+  }
+
+  if (params?.slug === CONDO_BLOG_SLUG) {
+    return <CondoBlog />;
   }
 
   const blogPostData = await GetAllPostData();

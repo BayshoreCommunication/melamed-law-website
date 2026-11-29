@@ -571,6 +571,13 @@ const StaticPropertyDamageBlog = async () => {
                   title={TITLE}
                   date={PUBLISH_DATE}
                 />
+                <SidebarCard
+                  href="/blog/can-a-florida-condo-association-file-insurance-claim-for-unit-owners"
+                  image="/assets/static-blog/can-a-florida-condo-association-file-insurance-claim-for-unit-owners.webp"
+                  alt="Attorney discussing an insurance claim form with condo unit owners beside law books and a Florida condominium building."
+                  title="Can a Florida Condo Association File an Insurance Claim on Behalf of Unit Owners?"
+                  date="November 29, 2026"
+                />
                 {recentPosts.map((post) => (
                   <SidebarCard
                     key={post?.slug}

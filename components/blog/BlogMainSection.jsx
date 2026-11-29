@@ -19,6 +19,20 @@ const STATIC_BLOG_POST = {
     "Learn who is legally responsible for property damage in a Florida commercial building, covering landlord vs. tenant obligations, lease terms, and insurance claims.",
 };
 
+const CONDO_BLOG_POST = {
+  slug: "can-a-florida-condo-association-file-insurance-claim-for-unit-owners",
+  image:
+    "/assets/static-blog/can-a-florida-condo-association-file-insurance-claim-for-unit-owners.webp",
+  altText:
+    "Attorney discussing an insurance claim form with condo unit owners beside law books and a Florida condominium building.",
+  category: "Property Damage",
+  date: "November 29, 2026",
+  title:
+    "Can a Florida Condo Association File an Insurance Claim on Behalf of Unit Owners?",
+  excerpt:
+    "Learn whether a Florida condo association can file a property damage insurance claim on behalf of unit owners, covering master policies, statutory authority, and coverage limits.",
+};
+
 const BlogCard = ({ post }) => (
   <Link href={`/blog/${post?.slug}`}>
     <div className=" bg-white shadow-md rounded-md">
@@ -75,6 +89,9 @@ const BlogMainSection = async () => {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8  justify-center text-center h-full">
               <ScrollMotionEffect effect="fade-up" duration="2000">
                 <BlogCard post={STATIC_BLOG_POST} />
+              </ScrollMotionEffect>
+              <ScrollMotionEffect effect="fade-up" duration="2000">
+                <BlogCard post={CONDO_BLOG_POST} />
               </ScrollMotionEffect>
               {blogPostData?.data
                 ?.filter((pub, no) => pub.published === true)
