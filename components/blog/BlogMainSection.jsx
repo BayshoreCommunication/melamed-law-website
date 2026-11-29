@@ -4,7 +4,51 @@ import SectionLayout from "../shared/SectionLayout";
 import Link from "next/link";
 import ScrollMotionEffect from "../motion/ScrollMotionEffect";
 import GetAllPostData from "@/lib/GetAllPostData";
-import parse from "html-react-parser";
+
+const STATIC_BLOG_POST = {
+  slug: "who-is-responsible-for-property-damage-in-florida-commercial-building",
+  image:
+    "/assets/static-blog/who-is-responsible-for-property-damage-in-florida-commercial-building.webp",
+  altText:
+    "Inspector with a clipboard pointing at a water-damaged leaking ceiling light beside a businesswoman in a Florida commercial space.",
+  category: "Property Damage",
+  date: "November 29, 2026",
+  title:
+    "Who Is Responsible for Property Damage in a Florida Commercial Building?",
+  excerpt:
+    "Learn who is legally responsible for property damage in a Florida commercial building, covering landlord vs. tenant obligations, lease terms, and insurance claims.",
+};
+
+const BlogCard = ({ post }) => (
+  <Link href={`/blog/${post?.slug}`}>
+    <div className=" bg-white shadow-md rounded-md">
+      <Image
+        width={1800}
+        height={300}
+        src={post?.featuredImage?.image?.url || post?.image}
+        alt={post?.featuredImage?.altText || post?.altText}
+        className="bg-center bg-cover"
+      />
+      <div className="pt-2 pb-8 px-4">
+        <div className="text-sm text-gray-500 flex items-center mt-1 justify-between">
+          <span> {post?.category || "Blog post"}</span>
+          <span> {post?.date}</span>
+        </div>
+        <h1 className="font-semibold  text-2xl text-black text-center md:text-left mt-5 line-clamp-2">
+          {post?.title}
+        </h1>
+        <div className="text-md text-black text-center md:text-left mt-2 line-clamp-2">
+          {post?.excerpt}
+        </div>
+        <div className="mt-6 flex justify-center md:justify-start">
+          <div className="text-secondary font-normal text-lg bg-none px-4 py-2 rounded-full hover:bg-secondary hover:text-white border-2 border-secondary  cursor-pointer">
+            Read More
+          </div>
+        </div>
+      </div>
+    </div>
+  </Link>
+);
 
 const BlogMainSection = async () => {
   const blogPostData = await GetAllPostData();
@@ -29,6 +73,9 @@ const BlogMainSection = async () => {
           </ScrollMotionEffect>
           <div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8  justify-center text-center h-full">
+              <ScrollMotionEffect effect="fade-up" duration="2000">
+                <BlogCard post={STATIC_BLOG_POST} />
+              </ScrollMotionEffect>
               {blogPostData?.data
                 ?.filter((pub, no) => pub.published === true)
                 ?.map((blogs, index) => (
@@ -37,34 +84,15 @@ const BlogMainSection = async () => {
                     duration="2000"
                     key={index}
                   >
-                    <Link href={`/blog/${blogs?.slug}`} key={index}>
-                      <div className=" bg-white shadow-md rounded-md">
-                        <Image
-                          width={1800}
-                          height={300}
-                          src={blogs?.featuredImage?.image?.url}
-                          alt={blogs?.featuredImage?.altText}
-                          className="bg-center bg-cover"
-                        />
-                        <div className="pt-2 pb-8 px-4">
-                          <div className="text-sm text-gray-500 flex items-center mt-1 justify-between">
-                            <span> {blogs?.category || "Blog post"}</span>
-                            <span> {postDate(blogs?.createdAt)}</span>
-                          </div>
-                          <h1 className="font-semibold  text-2xl text-black text-center md:text-left mt-5 line-clamp-2">
-                            {blogs?.title}
-                          </h1>
-                          <div className="text-md text-black text-center md:text-left mt-2 line-clamp-2 ">
-                            {parse(blogs?.body)}
-                          </div>
-                          <div className="mt-6 flex justify-center md:justify-start">
-                            <div className="text-secondary font-normal text-lg bg-none px-4 py-2 rounded-full hover:bg-secondary hover:text-white border-2 border-secondary  cursor-pointer">
-                              Read More
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </Link>
+                    <BlogCard
+                      post={{
+                        ...blogs,
+                        date: postDate(blogs?.createdAt),
+                        excerpt: blogs?.body
+                          ?.replace(/<\/?[^>]+(>|$)/g, "")
+                          ?.trim(),
+                      }}
+                    />
                   </ScrollMotionEffect>
                 ))}
             </div>

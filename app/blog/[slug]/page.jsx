@@ -6,6 +6,10 @@ import CardMotion from "@/components/motion/CardMotion";
 import Head from "next/head";
 import Link from "next/link";
 import PageHeroSection from "@/components/shared/PageHeroSection";
+import StaticPropertyDamageBlog, {
+  STATIC_BLOG_SLUG,
+  staticBlogMetadata,
+} from "@/components/static-blogs/blogs/who-is-responsible-for-property-damage-in-florida-commercial-building";
 
 const css = `
  h1, h2, p, br, nav {
@@ -53,6 +57,10 @@ function truncateText(text, wordLimit) {
 }
 
 export async function generateMetadata({ params }) {
+  if (params?.slug === STATIC_BLOG_SLUG) {
+    return staticBlogMetadata;
+  }
+
   const blogPostData = await GetAllPostData();
 
   const blogDetails = blogPostData?.data?.find(
@@ -85,6 +93,10 @@ export async function generateMetadata({ params }) {
 }
 
 const page = async ({ params }) => {
+  if (params?.slug === STATIC_BLOG_SLUG) {
+    return <StaticPropertyDamageBlog />;
+  }
+
   const blogPostData = await GetAllPostData();
 
   const blogDetails = blogPostData?.data?.filter(
