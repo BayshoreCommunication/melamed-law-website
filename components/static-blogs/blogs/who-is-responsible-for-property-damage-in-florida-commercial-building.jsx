@@ -578,6 +578,13 @@ const StaticPropertyDamageBlog = async () => {
                   title="Can a Florida Condo Association File an Insurance Claim on Behalf of Unit Owners?"
                   date="November 29, 2026"
                 />
+                <SidebarCard
+                  href="/blog/can-a-florida-business-recover-extra-expenses-property-loss"
+                  image="/assets/static-blog/can-a-florida-business-recover-extra-expenses-property-loss.webp"
+                  alt="Calculator, business expenses checklist, model storefront, and insurance shield on a desk beneath a water-damaged leaking ceiling."
+                  title="Can a Florida Business Recover Extra Expenses After a Covered Property Loss?"
+                  date="November 29, 2026"
+                />
                 {recentPosts.map((post) => (
                   <SidebarCard
                     key={post?.slug}

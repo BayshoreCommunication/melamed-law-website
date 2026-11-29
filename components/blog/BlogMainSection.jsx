@@ -33,6 +33,20 @@ const CONDO_BLOG_POST = {
     "Learn whether a Florida condo association can file a property damage insurance claim on behalf of unit owners, covering master policies, statutory authority, and coverage limits.",
 };
 
+const BUSINESS_BLOG_POST = {
+  slug: "can-a-florida-business-recover-extra-expenses-property-loss",
+  image:
+    "/assets/static-blog/can-a-florida-business-recover-extra-expenses-property-loss.webp",
+  altText:
+    "Calculator, business expenses checklist, model storefront, and insurance shield on a desk beneath a water-damaged leaking ceiling.",
+  category: "Property Damage",
+  date: "November 29, 2026",
+  title:
+    "Can a Florida Business Recover Extra Expenses After a Covered Property Loss?",
+  excerpt:
+    "Learn whether a Florida business can recover extra expenses like temporary relocation, equipment rental, and additional operating costs after a covered property loss.",
+};
+
 const BlogCard = ({ post }) => (
   <Link href={`/blog/${post?.slug}`}>
     <div className=" bg-white shadow-md rounded-md">
@@ -92,6 +106,9 @@ const BlogMainSection = async () => {
               </ScrollMotionEffect>
               <ScrollMotionEffect effect="fade-up" duration="2000">
                 <BlogCard post={CONDO_BLOG_POST} />
+              </ScrollMotionEffect>
+              <ScrollMotionEffect effect="fade-up" duration="2000">
+                <BlogCard post={BUSINESS_BLOG_POST} />
               </ScrollMotionEffect>
               {blogPostData?.data
                 ?.filter((pub, no) => pub.published === true)

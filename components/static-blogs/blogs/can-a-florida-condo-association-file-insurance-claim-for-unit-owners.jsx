@@ -679,6 +679,13 @@ const CondoBlog = async () => {
                   title="Who Is Responsible for Property Damage in a Florida Commercial Building?"
                   date="November 29, 2026"
                 />
+                <SidebarCard
+                  href="/blog/can-a-florida-business-recover-extra-expenses-property-loss"
+                  image="/assets/static-blog/can-a-florida-business-recover-extra-expenses-property-loss.webp"
+                  alt="Calculator, business expenses checklist, model storefront, and insurance shield on a desk beneath a water-damaged leaking ceiling."
+                  title="Can a Florida Business Recover Extra Expenses After a Covered Property Loss?"
+                  date="November 29, 2026"
+                />
                 {recentPosts.map((post) => (
                   <SidebarCard
                     key={post?.slug}

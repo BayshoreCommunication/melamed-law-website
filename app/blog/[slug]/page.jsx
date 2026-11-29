@@ -14,6 +14,10 @@ import CondoBlog, {
   CONDO_BLOG_SLUG,
   condoBlogMetadata,
 } from "@/components/static-blogs/blogs/can-a-florida-condo-association-file-insurance-claim-for-unit-owners";
+import BusinessExtraExpenseBlog, {
+  BUSINESS_BLOG_SLUG,
+  businessBlogMetadata,
+} from "@/components/static-blogs/blogs/can-a-florida-business-recover-extra-expenses-property-loss";
 
 const css = `
  h1, h2, p, br, nav {
@@ -69,6 +73,10 @@ export async function generateMetadata({ params }) {
     return condoBlogMetadata;
   }
 
+  if (params?.slug === BUSINESS_BLOG_SLUG) {
+    return businessBlogMetadata;
+  }
+
   const blogPostData = await GetAllPostData();
 
   const blogDetails = blogPostData?.data?.find(
@@ -107,6 +115,10 @@ const page = async ({ params }) => {
 
   if (params?.slug === CONDO_BLOG_SLUG) {
     return <CondoBlog />;
+  }
+
+  if (params?.slug === BUSINESS_BLOG_SLUG) {
+    return <BusinessExtraExpenseBlog />;
   }
 
   const blogPostData = await GetAllPostData();
